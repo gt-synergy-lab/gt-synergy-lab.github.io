@@ -32,3 +32,27 @@
 #visiting-students { grid-column: 1 / -1; scroll-margin-top: 110px; }
 .synergy-visit-dates { display: inline-block; margin-left: 8px; color: #736332; font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
 .synergy-alumni-dates { display: inline-block; margin-left: 8px; color: #736332; font-size: 0.8125rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Match the shared page template (Research, Tools, Sponsors): muted gold accents
+   and the serif navy section headings used by .gt-section__header. The header bar
+   now comes from layout.css because the legacy .synergy-team-body overrides are no
+   longer applied. */
+.synergy-team-heading,
+.synergy-team-section .row > .col.text-center:first-child { text-align: left; }
+
+.synergy-team-title {
+  text-align: left;
+  color: var(--synergy-navy) !important;
+  font-size: clamp(1.9rem, 2.7vw, 2.5rem);
+  line-height: 1.2;
+}
+.synergy-team-title::after { display: none; }
+.synergy-alumni-group { border-top-color: var(--synergy-gold-muted); }
+.synergy-team-section .col.text-center { text-align: left !important; }
+.synergy-team-section > .container {
+  width: var(--layout-width);
+  max-width: var(--synergy-container);
+  padding-inline: 0;
+}
+.synergy-alumni-list { max-width: none; }
+@media (min-width: 768px) { .synergy-pi-layout { max-width: none; margin: 0; } }
