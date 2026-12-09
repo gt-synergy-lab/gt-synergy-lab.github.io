@@ -34,7 +34,9 @@
       history.replaceState(null, "", url);
     });
   });
+  var aliases = { chakra: "astra-sim", maestro: "maeri-maestro", maeri: "maeri-maestro" };
   var initial = new URLSearchParams(window.location.search).get("tool") || "";
+  initial = aliases[initial] || initial;
   if (!document.querySelector('.tutorial-filter__chip[data-tool="' + initial.replace(/[^a-z-]/g, "") + '"]')) { initial = ""; }
   apply(initial);
 })();
