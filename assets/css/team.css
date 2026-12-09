@@ -56,3 +56,5 @@
 }
 .synergy-alumni-list { max-width: none; }
 @media (min-width: 768px) { .synergy-pi-layout { max-width: none; margin: 0; } }
+.synergy-alumni-thesis { display: block; margin-top: 1px; color: var(--synergy-muted); font-size: 0.8125rem; line-height: 1.5; }
+.synergy-alumni-thesis cite { font-style: italic; }
