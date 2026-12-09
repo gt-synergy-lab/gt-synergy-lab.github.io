@@ -1,0 +1,29 @@
+/* Tutorials page: reuses the Released Tools catalog layout. */
+.tutorial-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.tutorial-filter__chip {
+  padding: 6px 12px;
+  border: 1px solid var(--synergy-line);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--synergy-navy);
+  font-family: var(--layout-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.tutorial-filter__chip:hover { border-color: var(--synergy-gold-muted); background: #f6f3e9; }
+.tutorial-filter__chip[aria-pressed="true"] { border-color: var(--synergy-navy); background: var(--synergy-navy); color: #fff; }
+.tutorial-filter__chip:focus-visible { outline: 2px solid var(--synergy-navy); outline-offset: 2px; }
+.tutorials-page .tools-entry > p.tutorial-entry__tools { margin: 8px 0 12px; color: var(--synergy-muted); font-size: 0.875rem; font-weight: 600; }
+.tutorials-page .tools-entry { min-height: 0; }
+.tutorial-year[hidden], .tutorial-entry[hidden] { display: none !important; }
+/* Keep the two-column rule lines correct when filtering hides entries. */
+.tutorials-page .tools-entry.is-odd { border-right: 1px solid rgba(0, 48, 87, 0.1); padding-left: 0; padding-right: 22px; }
+.tutorials-page .tools-entry.is-even { border-right: 0; padding-left: 22px; padding-right: 0; }
+@media (max-width: 960px) {
+  .tutorials-page .tools-entry.is-odd, .tutorials-page .tools-entry.is-even { border-right: 0; padding-left: 0; padding-right: 0; }
+}
+
+/* Released Tools page: second link under a tool entry. */
+.tools-entry > a.tools-entry__tutorials { margin-top: 8px; }
