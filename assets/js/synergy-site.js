@@ -681,12 +681,13 @@ h1, h2, h3, h4, h5, h6 {
       '        <li class="nav-item navbar-text"><a href="' + pagePrefix + 'publication.html" class="nav-link">Publications</a></li>',
       '        <li class="nav-item navbar-text"><a href="' + pagePrefix + 'team.html" class="nav-link">Team</a></li>',
       '        <li class="nav-item navbar-text"><a href="' + pagePrefix + 'tools.html" class="nav-link">Tools</a></li>',
+      '        <li class="nav-item navbar-text"><a href="' + pagePrefix + 'tutorials.html" class="nav-link">Tutorials</a></li>',
       "      </ul>",
       "    </div>",
       '    <div class="menu-toggle d-block d-lg-none"><div class="hamburger"><span></span><span></span><span></span></div><div class="cross"><span></span><span></span></div></div>',
       "  </div>",
       '  <div class="spyre-navbar-overlay overlay-slide"><div class="container"><div class="row"><div class="spyre-navbar-nav-container mt-neg-7 col-md-6 col-lg-5 col-xl-4 bg-white ext-l"><nav class="spyre-navbar-nav"><ul class="spyre-nav">',
-      '    <li class="spyre-nav-item"><a href="' + homePrefix + '" class="spyre-nav-link">Home</a></li><li class="spyre-nav-item"><a href="' + pagePrefix + 'research.html" class="spyre-nav-link">Research</a></li><li class="spyre-nav-item"><a href="' + pagePrefix + 'publication.html" class="spyre-nav-link">Publications</a></li><li class="spyre-nav-item"><a href="' + pagePrefix + 'team.html" class="spyre-nav-link">Team</a></li><li class="spyre-nav-item"><a href="' + pagePrefix + 'tools.html" class="spyre-nav-link">Tools</a></li>',
+      '    <li class="spyre-nav-item"><a href="' + homePrefix + '" class="spyre-nav-link">Home</a></li><li class="spyre-nav-item"><a href="' + pagePrefix + 'research.html" class="spyre-nav-link">Research</a></li><li class="spyre-nav-item"><a href="' + pagePrefix + 'publication.html" class="spyre-nav-link">Publications</a></li><li class="spyre-nav-item"><a href="' + pagePrefix + 'team.html" class="spyre-nav-link">Team</a></li><li class="spyre-nav-item"><a href="' + pagePrefix + 'tools.html" class="spyre-nav-link">Tools</a></li><li class="spyre-nav-item"><a href="' + pagePrefix + 'tutorials.html" class="spyre-nav-link">Tutorials</a></li>',
       '  </ul></nav></div><div class="col-lg-7 col-xl-8 d-none d-md-block"><div class="synergy-overlay-copy"><p>Synergy Lab @ Georgia Tech</p><strong>Architecture, systems, software, and intelligent computing.</strong></div></div></div></div></div>',
       "</header>"
     ].join("");
@@ -709,7 +710,7 @@ h1, h2, h3, h4, h5, h6 {
     target.innerHTML = [
       '<footer class="footer synergy-footer"><div class="container">',
       '<div class="synergy-footer__grid"><div class="synergy-footer__brand"><img src="' + logo + '" alt="Synergy Lab"><p>Computer architecture and systems research at Georgia Tech.</p><address>Suite 3305-3306, 266 Ferst Dr NW<br>Atlanta, GA 30332</address></div>',
-      '<nav class="synergy-footer__nav" aria-label="Footer navigation"><div><h2>Explore</h2><a href="' + pagePrefix + 'research.html">Research</a><a href="' + pagePrefix + 'publication.html">Publications</a><a href="' + pagePrefix + 'tools.html">Released Tools</a></div>',
+      '<nav class="synergy-footer__nav" aria-label="Footer navigation"><div><h2>Explore</h2><a href="' + pagePrefix + 'research.html">Research</a><a href="' + pagePrefix + 'publication.html">Publications</a><a href="' + pagePrefix + 'tools.html">Released Tools</a><a href="' + pagePrefix + 'tutorials.html">Tutorials</a></div>',
       '<div><h2>Lab</h2><a href="' + pagePrefix + 'team.html">Team</a><a href="https://tushar-krishna.github.io/" target="_blank" rel="noopener">Faculty Homepage</a><a href="' + pagePrefix + 'contact.html">Contact</a><a href="' + pagePrefix + 'sponsors.html">Sponsors</a></div></nav></div>',
       '<div class="synergy-footer__bottom"><span>&copy; 2026 Synergy Lab at Georgia Tech.</span><span>Atlanta, Georgia</span></div></div></footer>'
     ].join("");
