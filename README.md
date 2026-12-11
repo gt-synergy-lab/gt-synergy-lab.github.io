@@ -1,14 +1,18 @@
 # Synergy Lab website
 
-This repository contains the deployable static copy of the Synergy Lab website at Georgia Tech. GitHub Pages hosts both the lab site and a separate preview site.
+This is the repository for editing and publishing the Synergy Lab website at
+Georgia Tech. The live site is [gt-synergy-lab.github.io](https://gt-synergy-lab.github.io/).
 
-- **Lab website:** <https://gt-synergy-lab.github.io/>, published from <https://github.com/gt-synergy-lab/gt-synergy-lab.github.io>.
-- **Preview website:** <https://gt-synergy-lab.github.io/synergy_lab_website_test/>, published from <https://github.com/gt-synergy-lab/synergy_lab_website_test>.
+## Updating the website
 
-The editable/source repository and this deployment repository have different roles:
+Make edits to Team, Research, Tools, Tutorials, and other pages in the
+[official website repository](https://github.com/gt-synergy-lab/gt-synergy-lab.github.io).
+Start from the latest `main`. If you have write access, you can edit the files
+directly in this repository. Open a pull request for changes that need review.
+GitHub Pages publishes changes once they reach `main`.
 
-- `synergy_website`: source of truth for website edits and generation.
-- `gt-synergy-lab.github.io` and `synergy_lab_website_test`: browser-ready static files and deployment configuration.
+The [old preview site](https://gt-synergy-lab.github.io/synergy_lab_website_test/)
+is a separate deployment. Use the local preview below to test current changes.
 
 Do not store passwords, API keys, SSH keys, or server credentials in this repository.
 
@@ -24,25 +28,9 @@ Then open <http://127.0.0.1:8000/>. Do not open the HTML through `file://`; the 
 
 ## GitHub Pages deployment
 
-1. Review the staged files and test the site locally.
-2. Commit and push the `main` branch.
-3. Open the repository on GitHub and go to **Settings → Pages**.
-4. Under **Build and deployment**, choose **GitHub Actions** as the source.
-5. Open the **Actions** tab and confirm that **Deploy static content to Pages** succeeds.
-6. Open the Pages URL shown by the deployment. The lab website is:
-
-   `https://gt-synergy-lab.github.io/`
-
-The included workflow publishes the repository's site after every push to `main`. It can also be run manually from the Actions tab. Pages settings are configured separately for each repository; copying the workflow alone does not enable Pages.
-
-The existing local checkout retains `origin` for the preview repository and uses `production` for the lab website repository:
-
-```bash
-git push origin main      # Publish to the preview site.
-git push production main  # Publish the reviewed version to the lab site.
-```
-
-If starting from a fresh clone, inspect `git remote -v` before publishing: a clone of the lab website repository uses `origin` for production by default. Git pushes include committed files and history; untracked local drafts are not migrated.
+After changes reach `main`, check **Deploy static content to Pages** in the
+repository’s **Actions** tab and verify the updated page on the live site.
+The deployment workflow can also be run manually from the Actions tab.
 
 ## Production domain later
 
@@ -66,15 +54,12 @@ After the lab website has been reviewed and Georgia Tech approves the hosting ch
 
 ## Refresh publication metadata
 
-Use the [lab website repository](https://github.com/gt-synergy-lab/gt-synergy-lab.github.io)
-for site changes. Open a pull request for Team, Research, Tools, and other
-content edits. GitHub Pages deploys after the changes reach `main`.
-
-The monthly refresh runs `scripts/run_publication_update.sh` under the lab
-server account with Codex CLI and Git access to the production repository.
-The launcher checks for a refresh every 30 days, validates changes to
-Publications and both Research News lists, and pushes verified updates.
-GitHub Pages deploys the result from `main`.
+The lab server runs `scripts/run_publication_update.sh` every 30 days. Each
+refresh checks out a fresh copy of the official repository's latest `main`.
+It updates the publication data and the paper announcements on the homepage
+and News page. The script validates the change and uses a regular Git push.
+If another edit reaches `main` while a refresh is in progress, Git rejects the
+stale push and the next attempt starts from the latest `main` again.
 
 The server account needs Codex CLI signed in, Git push access, Python 3.9
 or later, Node.js with `node --test` support, and `flock`. The timer invokes
